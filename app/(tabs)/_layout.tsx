@@ -1,7 +1,5 @@
 import { Tabs } from 'expo-router';
 import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
@@ -13,8 +11,8 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
+        headerShown: true,
+        headerTitleAlign: 'center',
       }}>
       <Tabs.Screen
         name="index"
@@ -24,10 +22,31 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name='chat'
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "Chat",
+          tabBarIcon: ({ color }) => <IconSymbol name='message.fill' size={26} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name='sell'
+        options={{
+          title: "Sell",
+          tabBarIcon: ({ color }) => <IconSymbol name="plus.circle.fill" size={26} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name='listings'
+        options={{
+          title: "Listing",
+          tabBarIcon: ({ color }) => <IconSymbol name="list.bullet" size={26} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name='setting'
+        options={{
+          title: "Setting",
+          tabBarIcon: ({ color }) => <IconSymbol name="gearshape.fill" size={26} color={color} />,
         }}
       />
     </Tabs>
