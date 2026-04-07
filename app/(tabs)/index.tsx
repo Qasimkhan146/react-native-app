@@ -1,10 +1,12 @@
-import { StyleSheet, Text, View } from 'react-native';
+import CategorySection from '@/components/homeComponents/HomeCategoriesSection';
+import HomeHeader from '@/components/homeComponents/HomeHeader';
+import { StyleSheet, View } from 'react-native';
 
 export default function HomeScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Hi from Qasim Khan</Text>
-      <Text style={styles.subtitle}>Your React Native text is rendering here.</Text>
+      <HomeHeader />
+      <CategorySection />
     </View>
   );
 }
@@ -12,20 +14,9 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 24,
+    paddingHorizontal: 16,
+    paddingTop: 20,
+    backgroundColor: '#e0ebf1',
+    rowGap: 30
   },
-  title: {
-    color: '#5eb6e9',
-    fontSize: 28,
-    fontWeight: '700',
-    marginBottom: 12,
-    textAlign: 'center',
-  },
-  subtitle: {
-    color: '#FFF',
-    fontSize: 16,
-    textAlign: 'center',
-  },
-});
+})
